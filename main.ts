@@ -1,10 +1,11 @@
 // A working token-radar-01 entry (Node 22, standard library only).
 //
-// This build (radar-2) sharpens the starter's model, farm plans and dashboard:
-// the growth and maturity curves are retuned, the board carries more early
-// pre-token protocols below the watchlist floor, every farm plan is concrete
-// about cost and time, and the dashboard is rewritten sortable, filterable and
-// with a detail view per protocol. The gate's shape is unchanged.
+// This build (radar-3) fits its model on the snapshot's own priced protocols:
+// a Huber size curve, shrunk category factors, bounded growth and maturity
+// terms, and logistic token odds, every term held-out tested. All 758
+// protocols are accounted for in named lanes; the 198 that record no token
+// and pass the house rule are ranked, live-token protocols are kept apart.
+// The gate's shape is unchanged.
 //
 // The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores every
 // pre-token protocol with the model in lib/model.ts, writes the ranked board to /output/board.json, and
@@ -92,6 +93,6 @@ for (const name of shots) {
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: { max_files: 400, max_bytes: 4_194_304 } }));
 
 process.stdout.write(
-  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
+  `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows ranked (${radar.accounting.live} live-token and ${radar.accounting.aside} set aside in named lanes)\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} (3 files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
